@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>CURRENCY EXCHANGE</title>
+</head>
+<link rel="stylesheet" href="index.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<body>
+  <div class="container">
+    <center>
+    <h1>CURRENCY CONVERTER</h1>
+    </center>
+    <form>
+      <div class="amount">
+        <p>ENTER AMOUNT</p>
+        <input value="1"type="number">
+      </div>
+      <div class="dropdown">
+      <div class="from">
+        <p>FROM</p>
+        <div class="select-container">
+          <img src="https://flagsapi.com/US/flat/64.png">
+          <select name="from">
+            <option value="USD" selected>USD</option>
+            <option value="INR">INR</option>
+            <option value="EUR">EUR</option>
+            <option value="AUD">AUD</option>
+          </select>
+        </div>
+      </div>
+      <i class="fa-solid fa-coins"></i>
+      <div class="to">
+        <p>TO</p>
+        <div class="select-container">
+          <img src="https://flagsapi.com/IN/flat/64.png">
+          <select name="to">
+            <option value="USD">USD</option>
+            <option value="INR" selected>INR</option>
+            <option value="EUR">EUR</option>
+            <option value="AUD">AUD</option>
+          </select>
+        </div>
+      </div>
+      </div>
+      <div class="msg">1 USD=93.39 INR</div>
+      <button>GET EXCHANGE</button>
+    </form>
+  </div>
+  <script>
+    const countryList = {
+  AED: "AE",
+  AFN: "AF",
+  XCD: "AG",
+  ALL: "AL",
+  AMD: "AM",
+  ANG: "AN",
+  AOA: "AO",
+  AQD: "AQ",
+  ARS: "AR",
+  AUD: "AU",
+  AZN: "AZ",
+  BAM: "BA",
+  BBD: "BB",
+  BDT: "BD",
+  XOF: "BE",
+  BGN: "BG",
+  BHD: "BH",
+  BIF: "BI",
+  BMD: "BM",
+  BND: "BN",
+  BOB: "BO",
+  BRL: "BR",
+  BSD: "BS",
+  NOK: "BV",
+  BWP: "BW",
+  BYR: "BY",
+  BZD: "BZ",
+  CAD: "CA",
+  CDF: "CD",
+  XAF: "CF",
+  CHF: "CH",
+  CLP: "CL",
+  CNY: "CN",
+  COP: "CO",
+  CRC: "CR",
+  CUP: "CU",
+  CVE: "CV",
+  CYP: "CY",
+  CZK: "CZ",
+  DJF: "DJ",
+  DKK: "DK",
+  DOP: "DO",
+  DZD: "DZ",
+  ECS: "EC",
+  EEK: "EE",
+  EGP: "EG",
+  ETB: "ET",
+  EUR: "FR",
+  FJD: "FJ",
+  FKP: "FK",
+  GBP: "GB",
+  GEL: "GE",
+  GGP: "GG",
+  GHS: "GH",
+  GIP: "GI",
+  GMD: "GM",
+  GNF: "GN",
+  GTQ: "GT",
+  GYD: "GY",
+  HKD: "HK",
+  HNL: "HN",
+  HRK: "HR",
+  HTG: "HT",
+  HUF: "HU",
+  IDR: "ID",
+  ILS: "IL",
+  INR: "IN",
+  IQD: "IQ",
+  IRR: "IR",
+  ISK: "IS",
+  JMD: "JM",
+  JOD: "JO",
+  JPY: "JP",
+  KES: "KE",
+  KGS: "KG",
+  KHR: "KH",
+  KMF: "KM",
+  KPW: "KP",
+  KRW: "KR",
+  KWD: "KW",
+  KYD: "KY",
+  KZT: "KZ",
+  LAK: "LA",
+  LBP: "LB",
+  LKR: "LK",
+  LRD: "LR",
+  LSL: "LS",
+  LTL: "LT",
+  LVL: "LV",
+  LYD: "LY",
+  MAD: "MA",
+  MDL: "MD",
+  MGA: "MG",
+  MKD: "MK",
+  MMK: "MM",
+  MNT: "MN",
+  MOP: "MO",
+  MRO: "MR",
+  MTL: "MT",
+  MUR: "MU",
+  MVR: "MV",
+  MWK: "MW",
+  MXN: "MX",
+  MYR: "MY",
+  MZN: "MZ",
+  NAD: "NA",
+  XPF: "NC",
+  NGN: "NG",
+  NIO: "NI",
+  NPR: "NP",
+  NZD: "NZ",
+  OMR: "OM",
+  PAB: "PA",
+  PEN: "PE",
+  PGK: "PG",
+  PHP: "PH",
+  PKR: "PK",
+  PLN: "PL",
+  PYG: "PY",
+  QAR: "QA",
+  RON: "RO",
+  RSD: "RS",
+  RUB: "RU",
+  RWF: "RW",
+  SAR: "SA",
+  SBD: "SB",
+  SCR: "SC",
+  SDG: "SD",
+  SEK: "SE",
+  SGD: "SG",
+  SKK: "SK",
+  SLL: "SL",
+  SOS: "SO",
+  SRD: "SR",
+  STD: "ST",
+  SVC: "SV",
+  SYP: "SY",
+  SZL: "SZ",
+  THB: "TH",
+  TJS: "TJ",
+  TMT: "TM",
+  TND: "TN",
+  TOP: "TO",
+  TRY: "TR",
+  TTD: "TT",
+  TWD: "TW",
+  TZS: "TZ",
+  UAH: "UA",
+  UGX: "UG",
+  USD: "US",
+  UYU: "UY",
+  UZS: "UZ",
+  VEF: "VE",
+  VND: "VN",
+  VUV: "VU",
+  YER: "YE",
+  ZAR: "ZA",
+  ZMK: "ZM",
+  ZWD: "ZW",
+};
+
+  </script>
+  <script>
+  document.addEventListener("DOMContentLoaded",()=>{
+  updatedata();
+})
+    const BASE_URL = "https://open.er-api.com/v6/latest";
+  const btn=document.querySelector("form button")
+const drop=document.querySelectorAll(".dropdown select")
+let fromcurr=document.querySelector(".from select")
+let tocurr=document.querySelector(".to select")
+let msg=document.querySelector(".msg")
+
+for(select of drop)
+{
+  for(code in countryList)
+  {
+    let option=document.createElement("option")
+    option.innerText=code;
+    
+    option.value=code;
+    select.append(option);
+    if(select.name==="from"&&select==="USD")
+    {
+      option.selected="selected"
+    }
+    if(select.name==="to"&&select==="INR")
+    {
+      option.selected="selected"
+    }
+  }
+  select.addEventListener("change",(evt)=>{
+    update(evt.target)
+  })
+}
+const update=(element)=>{
+  let currcode=element.value;
+  let countrycode=countryList[currcode];
+ let newsrc=`https://flagsapi.com/${countrycode}/flat/64.png`;
+  let newimg=element.parentElement.querySelector("img");
+  newimg.src=newsrc;
+}
+btn.addEventListener("click",(evt)=>{
+  evt.preventDefault();
+  
+  
+updatedata();
+  
+})
+const updatedata=(async()=>{
+  let amount=document.querySelector("form input");
+  let amtval=amount.value
+  if(amtval===""||amtval<=0)
+  {
+    amtval=1;
+    amount.value="1"
+  }
+  
+  let url = `${BASE_URL}/${fromcurr.value}`;
+let response = await fetch(url);
+let data = await response.json();
+
+let rate = data.rates[tocurr.value];
+let finalAmount = amtval * rate;
+
+msg.innerText = `${amtval} ${fromcurr.value} = ${finalAmount} ${tocurr.value}`;
+})
+  </script>
+</body>
+</html>
